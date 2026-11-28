@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1530">
+  <title>Theatre Ticket Booking</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b1530'/%3E%3Crect x='2' y='4' width='12' height='8' rx='1' fill='%23f5b942'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <noscript>
+    <p class="noscript">This booking desk needs JavaScript enabled.</p>
+  </noscript>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="10" width="40" height="28" rx="4" fill="#f5b942"/>
+        <path d="M10 16h28M10 24h18M10 30h12" stroke="#0b1530" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="36" cy="30" r="3" fill="#0b1530"/>
+      </svg>
+      <div>
+        <p class="eyebrow">Cinema desk</p>
+        <h1>Theatre Ticket Booking</h1>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Main">
+      <button type="button" class="tab" id="tab-bookings" role="tab" aria-selected="true" aria-controls="panel-bookings" tabindex="0">Bookings</button>
+      <button type="button" class="tab" id="tab-book" role="tab" aria-selected="false" aria-controls="panel-book" tabindex="-1">Book Ticket</button>
+      <button type="button" class="tab" id="tab-reports" role="tab" aria-selected="false" aria-controls="panel-reports" tabindex="-1">Reports</button>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="stats" aria-label="Summary">
+      <article class="stat-card">
+        <p class="stat-card__label">Total Bookings</p>
+        <p class="stat-card__value" id="stat-bookings">—</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-card__label">Total Seats</p>
+        <p class="stat-card__value" id="stat-seats">—</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-card__label">Total Revenue</p>
+        <p class="stat-card__value" id="stat-revenue">—</p>
+      </article>
+    </section>
+
+    <section id="panel-bookings" class="panel" role="tabpanel" aria-labelledby="tab-bookings">
+      <div class="panel-head">
+        <h2>All bookings</h2>
+        <button type="button" class="btn btn--ghost" id="refresh-btn" data-idle-label="Refresh" data-busy-label="Refreshing…">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="btn__label">Refresh</span>
+        </button>
+      </div>
+      <div class="card">
+        <div id="bookings-loading" class="state-block" aria-live="polite">
+          <p>Loading bookings…</p>
+          <div class="skeleton" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        <div id="bookings-empty" class="state-block" hidden>
+          <p>No bookings yet. Book your first ticket!</p>
+          <button type="button" class="btn btn--gold" id="empty-book-btn">Book Ticket</button>
+        </div>
+        <div id="bookings-error" class="state-block state-block--error" hidden>
+          <p id="bookings-error-text"></p>
+        </div>
+        <div id="bookings-table-wrap" class="table-scroll" hidden>
+          <table class="data-table" id="bookings-table">
+            <caption class="sr-only">Theatre bookings</caption>
+            <thead>
+              <tr>
+                <th scope="col" aria-sort="descending">
+                  <button type="button" class="sort-btn" data-sort="bookingId">ID <span class="sort-arrow" aria-hidden="true">▼</span></button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="customerName">Customer <span class="sort-arrow" aria-hidden="true"></span></button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="movieName">Movie <span class="sort-arrow" aria-hidden="true"></span></button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="showDate">Show Date <span class="sort-arrow" aria-hidden="true"></span></button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="showTime">Show Time <span class="sort-arrow" aria-hidden="true"></span></button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="seatsBooked">Seats <span class="sort-arrow" aria-hidden="true"></span></button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="totalAmount">Total <span class="sort-arrow" aria-hidden="true"></span></button>
+                </th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-book" class="panel" role="tabpanel" aria-labelledby="tab-book" hidden>
+      <div class="panel-head">
+        <h2>Book a ticket</h2>
+      </div>
+      <form id="book-form" class="card form-card" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="book-customer">Customer Name</label>
+            <input id="book-customer" name="customerName" type="text" maxlength="100" autocomplete="name" placeholder="e.g. Ravi">
+            <p id="book-customer-error" class="field-error" data-error-for="customerName"></p>
+          </div>
+          <div class="field">
+            <label for="book-movie">Movie Name</label>
+            <input id="book-movie" name="movieName" type="text" maxlength="100" autocomplete="off" placeholder="e.g. Avatar">
+            <p id="book-movie-error" class="field-error" data-error-for="movieName"></p>
+          </div>
+          <div class="field">
+            <label for="book-date">Show Date</label>
+            <input id="book-date" name="showDate" type="date">
+            <p id="book-date-error" class="field-error" data-error-for="showDate"></p>
+          </div>
+          <div class="field">
+            <label for="book-time">Show Time</label>
+            <input id="book-time" name="showTime" type="time" step="60">
+            <p id="book-time-error" class="field-error" data-error-for="showTime"></p>
+          </div>
+          <div class="field field--full">
+            <label for="book-seats">Seats Booked</label>
+            <input id="book-seats" name="seatsBooked" type="number" min="1" step="1" inputmode="numeric" placeholder="1">
+            <p id="book-seats-error" class="field-error" data-error-for="seatsBooked"></p>
+          </div>
+        </div>
+        <p class="estimate">Estimated total <strong data-estimate>—</strong></p>
+        <p class="hint" data-price-note>Estimate only. The final amount is calculated by the server.</p>
+        <div class="form-actions">
+          <button type="submit" class="btn btn--gold" id="book-submit" data-idle-label="Book Ticket" data-busy-label="Booking…">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="btn__label">Book Ticket</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section id="panel-reports" class="panel" role="tabpanel" aria-labelledby="tab-reports" hidden>
+      <div class="panel-head">
+        <h2>Reports</h2>
+      </div>
+      <div class="report-grid">
+        <form id="report-date-form" class="card report-card" data-report="date" novalidate>
+          <h3>By Show Date</h3>
+          <div class="field">
+            <label for="report-date">Show date</label>
+            <input id="report-date" name="showDate" type="date">
+            <p id="report-date-error" class="field-error"></p>
+          </div>
+          <button type="submit" class="btn btn--gold" data-idle-label="Search" data-busy-label="Searching…">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="btn__label">Search</span>
+          </button>
+        </form>
+        <form id="report-movie-form" class="card report-card" data-report="movie" novalidate>
+          <h3>By Movie</h3>
+          <div class="field">
+            <label for="report-movie">Movie name</label>
+            <input id="report-movie" name="movieName" type="text" maxlength="100" autocomplete="off" placeholder="e.g. Avatar">
+            <p id="report-movie-error" class="field-error"></p>
+          </div>
+          <button type="submit" class="btn btn--gold" data-idle-label="Search" data-busy-label="Searching…">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="btn__label">Search</span>
+          </button>
+        </form>
+        <form id="report-customer-form" class="card report-card" data-report="customer" novalidate>
+          <h3>By Customer</h3>
+          <div class="field">
+            <label for="report-customer">Customer name</label>
+            <input id="report-customer" name="customerName" type="text" maxlength="100" autocomplete="name" placeholder="e.g. Ravi">
+            <p id="report-customer-error" class="field-error"></p>
+          </div>
+          <button type="submit" class="btn btn--gold" data-idle-label="Search" data-busy-label="Searching…">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="btn__label">Search</span>
+          </button>
+        </form>
+      </div>
+      <div id="report-output" class="card report-output" hidden>
+        <div class="results-bar">
+          <p id="report-count" aria-live="polite"></p>
+          <button type="button" class="btn btn--ghost" id="report-clear">Clear</button>
+        </div>
+        <p id="report-loading" class="state-block" hidden>Searching…</p>
+        <p id="report-empty" class="state-block" hidden></p>
+        <div id="report-table-wrap" class="table-scroll" hidden>
+          <table class="data-table" id="report-table">
+            <caption class="sr-only">Report results</caption>
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Customer</th>
+                <th scope="col">Movie</th>
+                <th scope="col">Show Date</th>
+                <th scope="col">Show Time</th>
+                <th scope="col">Seats</th>
+                <th scope="col">Total</th>
+              </tr>
+            </thead>
+            <tbody id="report-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <div id="edit-modal" class="modal" hidden>
+    <div class="modal__backdrop" data-dismiss="modal"></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+      <header class="modal__head">
+        <h2 id="edit-modal-title">Edit booking</h2>
+        <button type="button" class="icon-btn" data-dismiss="modal" aria-label="Close dialog">×</button>
+      </header>
+      <div id="edit-loading" class="modal-loading" hidden>
+        <span class="spinner spinner--visible" aria-hidden="true"></span>
+        <p>Loading booking…</p>
+      </div>
+      <form id="edit-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="edit-customer">Customer Name</label>
+            <input id="edit-customer" name="customerName" type="text" maxlength="100" autocomplete="name" data-autofocus>
+            <p id="edit-customer-error" class="field-error" data-error-for="customerName"></p>
+          </div>
+          <div class="field">
+            <label for="edit-movie">Movie Name</label>
+            <input id="edit-movie" name="movieName" type="text" maxlength="100" autocomplete="off">
+            <p id="edit-movie-error" class="field-error" data-error-for="movieName"></p>
+          </div>
+          <div class="field">
+            <label for="edit-date">Show Date</label>
+            <input id="edit-date" name="showDate" type="date">
+            <p id="edit-date-error" class="field-error" data-error-for="showDate"></p>
+          </div>
+          <div class="field">
+            <label for="edit-time">Show Time</label>
+            <input id="edit-time" name="showTime" type="time" step="60">
+            <p id="edit-time-error" class="field-error" data-error-for="showTime"></p>
+          </div>
+          <div class="field field--full">
+            <label for="edit-seats">Seats Booked</label>
+            <input id="edit-seats" name="seatsBooked" type="number" min="1" step="1" inputmode="numeric">
+            <p id="edit-seats-error" class="field-error" data-error-for="seatsBooked"></p>
+          </div>
+        </div>
+        <p class="estimate">Estimated total <strong data-estimate>—</strong></p>
+        <p class="hint" data-price-note>Estimate only. The final amount is calculated by the server.</p>
+        <div class="form-actions">
+          <button type="button" class="btn btn--ghost" data-dismiss="modal">Keep Editing</button>
+          <button type="submit" class="btn btn--gold" data-idle-label="Save Changes" data-busy-label="Saving…">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="btn__label">Save Changes</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="cancel-modal" class="modal" hidden>
+    <div class="modal__backdrop" data-dismiss="modal"></div>
+    <div class="modal__dialog modal__dialog--narrow" role="dialog" aria-modal="true" aria-labelledby="cancel-title">
+      <header class="modal__head">
+        <h2 id="cancel-title">Cancel booking</h2>
+        <button type="button" class="icon-btn" data-dismiss="modal" aria-label="Close dialog">×</button>
+      </header>
+      <p id="cancel-message"></p>
+      <div class="form-actions">
+        <button type="button" class="btn btn--ghost" id="cancel-keep" data-dismiss="modal" data-autofocus>Keep Booking</button>
+        <button type="button" class="btn btn--danger" id="cancel-confirm" data-idle-label="Yes, Cancel" data-busy-label="Cancelling…">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="btn__label">Yes, Cancel</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
