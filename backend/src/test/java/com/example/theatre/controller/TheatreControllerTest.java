@@ -41,7 +41,7 @@ class TheatreControllerTest {
     void addBooking_returns201() throws Exception {
         when(theatreService.addBooking(any(TheatreBookingDTO.class))).thenReturn(sample(8, 2, "300.00"));
 
-        mockMvc.perform(post("/api/v1/theatrebookings")
+        mockMvc.perform(post("/api/v1/theatre-bookings")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(validJson(2)))
                 .andExpect(status().isCreated())
@@ -53,7 +53,7 @@ class TheatreControllerTest {
     void getAllBookings_returns200() throws Exception {
         when(theatreService.getAllBookings()).thenReturn(List.of(sample(1, 2, "300.00")));
 
-        mockMvc.perform(get("/api/v1/theatrebookings"))
+        mockMvc.perform(get("/api/v1/theatre-bookings"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].bookingId").value(1))
                 .andExpect(jsonPath("$[0].movieName").value("Oppenheimer"));
@@ -63,7 +63,7 @@ class TheatreControllerTest {
     void getBookingById_returns200() throws Exception {
         when(theatreService.getBookingById(5)).thenReturn(sample(5, 1, "150.00"));
 
-        mockMvc.perform(get("/api/v1/theatrebookings/5"))
+        mockMvc.perform(get("/api/v1/theatre-bookings/5"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.bookingId").value(5))
                 .andExpect(jsonPath("$.customerName").value("Elena Vasquez"));
@@ -74,10 +74,10 @@ class TheatreControllerTest {
         when(theatreService.getBookingById(44))
                 .thenThrow(new ResourceNotFoundException("Theatre booking not found for id 44"));
 
-        mockMvc.perform(get("/api/v1/theatrebookings/44"))
+        mockMvc.perform(get("/api/v1/theatre-bookings/44"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status").value(404))
-                .andExpect(jsonPath("$.path").value("/api/v1/theatrebookings/44"))
+                .andExpect(jsonPath("$.path").value("/api/v1/theatre-bookings/44"))
                 .andExpect(jsonPath("$.message").value("Theatre booking not found for id 44"));
     }
 
@@ -86,7 +86,7 @@ class TheatreControllerTest {
         when(theatreService.updateBooking(any(Integer.class), any(TheatreBookingDTO.class)))
                 .thenReturn(sample(5, 4, "600.00"));
 
-        mockMvc.perform(put("/api/v1/theatrebookings/5")
+        mockMvc.perform(put("/api/v1/theatre-bookings/5")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(validJson(4)))
                 .andExpect(status().isOk())
@@ -96,7 +96,7 @@ class TheatreControllerTest {
 
     @Test
     void cancelBooking_returns204() throws Exception {
-        mockMvc.perform(delete("/api/v1/theatrebookings/5"))
+        mockMvc.perform(delete("/api/v1/theatre-bookings/5"))
                 .andExpect(status().isNoContent());
 
         verify(theatreService).cancelBooking(5);
@@ -107,7 +107,7 @@ class TheatreControllerTest {
         LocalDate showDate = LocalDate.of(2026, 11, 20);
         when(theatreService.getByShowDate(showDate)).thenReturn(List.of(sample(3, 5, "750.00")));
 
-        mockMvc.perform(get("/api/v1/theatrebookings/reports/date").param("showDate", "2026-11-20"))
+        mockMvc.perform(get("/api/v1/theatre-bookings/reports/date").param("showDate", "2026-11-20"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].bookingId").value(3));
     }
@@ -116,7 +116,7 @@ class TheatreControllerTest {
     void getByMovie_returns200WithEmptyList() throws Exception {
         when(theatreService.getByMovie("Unknown")).thenReturn(List.of());
 
-        mockMvc.perform(get("/api/v1/theatrebookings/reports/movie").param("movieName", "Unknown"))
+        mockMvc.perform(get("/api/v1/theatre-bookings/reports/movie").param("movieName", "Unknown"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$").isEmpty());
     }
@@ -125,14 +125,14 @@ class TheatreControllerTest {
     void getByCustomer_returns200() throws Exception {
         when(theatreService.getByCustomer("Elena Vasquez")).thenReturn(List.of(sample(1, 2, "300.00")));
 
-        mockMvc.perform(get("/api/v1/theatrebookings/reports/customer").param("customerName", "Elena Vasquez"))
+        mockMvc.perform(get("/api/v1/theatre-bookings/reports/customer").param("customerName", "Elena Vasquez"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].customerName").value("Elena Vasquez"));
     }
 
     @Test
     void addBooking_returns400WhenSeatsAreInvalid() throws Exception {
-        mockMvc.perform(post("/api/v1/theatrebookings")
+        mockMvc.perform(post("/api/v1/theatre-bookings")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(validJson(0)))
                 .andExpect(status().isBadRequest())

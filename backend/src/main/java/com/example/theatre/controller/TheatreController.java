@@ -21,7 +21,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/theatrebookings")
+@RequestMapping("/api/v1/theatre-bookings")
 @Validated
 public class TheatreController {
 

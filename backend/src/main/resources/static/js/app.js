@@ -1,7 +1,7 @@
 
 "use strict";
 
-const API_BASE = "/api/v1/theatrebookings";
+const API_BASE = "/api/v1/theatre-bookings";
 const UNIT_PRICE = 150;
 const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
