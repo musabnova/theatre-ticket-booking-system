@@ -1,0 +1,108 @@
+:root {
+  --stage: #0b1530;
+  --stage-2: #121d3d;
+  --gold: #f5b942;
+  --gold-ink: #1a1203;
+}
+
+body {
+  background:
+    radial-gradient(900px 320px at 0% -10%, rgba(245, 185, 66, 0.16), transparent 55%),
+    var(--stage);
+  min-height: 100vh;
+}
+
+.app-navbar {
+  background: rgba(11, 21, 48, 0.92);
+  border-color: rgba(245, 185, 66, 0.28) !important;
+}
+
+.brand-mark {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.7rem;
+  background:
+    linear-gradient(var(--gold), var(--gold)) center / 70% 2px no-repeat,
+    linear-gradient(var(--gold-ink), var(--gold-ink)) center / 2px 70% no-repeat,
+    var(--gold);
+}
+
+.brand-title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-sub {
+  color: var(--gold);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card {
+  background: var(--stage-2);
+  border-color: rgba(245, 185, 66, 0.22);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+}
+
+.stat-label {
+  margin: 0;
+  color: #c5d0e4;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stat-value {
+  margin: 0.25rem 0 0;
+  color: var(--gold);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--gold);
+  --bs-btn-border-color: var(--gold);
+  --bs-btn-color: var(--gold-ink);
+  --bs-btn-hover-bg: #ffd36a;
+  --bs-btn-hover-border-color: #ffd36a;
+  --bs-btn-hover-color: var(--gold-ink);
+  --bs-btn-active-bg: #e0a62e;
+  --bs-btn-active-border-color: #e0a62e;
+  --bs-btn-active-color: var(--gold-ink);
+  --bs-btn-disabled-bg: var(--gold);
+  --bs-btn-disabled-border-color: var(--gold);
+  --bs-btn-disabled-color: var(--gold-ink);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--gold);
+  --bs-btn-border-color: rgba(245, 185, 66, 0.7);
+  --bs-btn-hover-bg: var(--gold);
+  --bs-btn-hover-border-color: var(--gold);
+  --bs-btn-hover-color: var(--gold-ink);
+}
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-hover-bg: rgba(245, 185, 66, 0.08);
+}
+
+.table thead th {
+  color: var(--gold);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.form-control:focus,
+.btn:focus-visible {
+  box-shadow: 0 0 0 0.2rem rgba(245, 185, 66, 0.35);
+}
+
+[data-report-error]:empty {
+  display: none !important;
+}
