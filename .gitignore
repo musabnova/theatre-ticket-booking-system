@@ -23,3 +23,5 @@ Thumbs.db
 # Frontend dependencies and build
 node_modules/
 dist/
+
+frontend-backup-20261130-001746/
