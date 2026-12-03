@@ -262,9 +262,9 @@ async function loadAll(announce = false) {
       showAlert("success", "Bookings refreshed successfully.");
     }
   } catch (error) {
-    document.getElementById("stat-bookings").textContent = "â€”";
-    document.getElementById("stat-seats").textContent = "â€”";
-    document.getElementById("stat-revenue").textContent = "â€”";
+    document.getElementById("stat-bookings").textContent = "—";
+    document.getElementById("stat-seats").textContent = "—";
+    document.getElementById("stat-revenue").textContent = "—";
 
     renderMessage(error.message || "Could not load bookings.");
     showAlert("danger", error.message || "Could not load bookings.");
@@ -972,7 +972,7 @@ function updateEstimate(form) {
   output.textContent =
     /^\d+$/.test(seats) && Number(seats) > 0
       ? money.format(Number(seats) * UNIT_PRICE)
-      : "â€”";
+      : "—";
 }
 
 // ======================================================

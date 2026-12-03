@@ -24,16 +24,16 @@
       <div class="sidebar-label">WORKSPACE</div>
       <nav class="sidebar-nav" aria-label="Main navigation">
         <button class="nav-item active" type="button" data-section="dashboard">
-          <span>â–¦</span> Dashboard
+          <span>•</span> Dashboard
         </button>
         <button class="nav-item" type="button" data-section="new-booking">
           <span>ï¼‹</span> New Booking
         </button>
         <button class="nav-item" type="button" data-section="all-bookings">
-          <span>â–¤</span> All Bookings
+          <span>•</span> All Bookings
         </button>
         <button class="nav-item" type="button" data-section="reports">
-          <span>â–¥</span> Reports
+          <span>•</span> Reports
         </button>
       </nav>
 
@@ -55,7 +55,7 @@
         </div>
         <div class="topbar-right">
           <span class="system-status"><span></span> System Online</span>
-          <button class="btn btn-outline-light btn-sm" type="button" id="refresh-btn">â†» Refresh</button>
+          <button class="btn btn-outline-light btn-sm" type="button" id="refresh-btn">↻ Refresh</button>
         </div>
       </header>
 
@@ -76,8 +76,8 @@
           <div class="col-md-4">
             <article class="card stat-card h-100">
               <div class="card-body">
-                <div class="stat-top"><span>Total Bookings</span><span class="stat-icon">â–¤</span></div>
-                <p class="stat-value" id="stat-bookings">â€”</p>
+                <div class="stat-top"><span>Total Bookings</span><span class="stat-icon">•</span></div>
+                <p class="stat-value" id="stat-bookings">—</p>
                 <small>All recorded bookings</small>
               </div>
             </article>
@@ -85,8 +85,8 @@
           <div class="col-md-4">
             <article class="card stat-card h-100">
               <div class="card-body">
-                <div class="stat-top"><span>Seats Reserved</span><span class="stat-icon">â–¦</span></div>
-                <p class="stat-value" id="stat-seats">â€”</p>
+                <div class="stat-top"><span>Seats Reserved</span><span class="stat-icon">•</span></div>
+                <p class="stat-value" id="stat-seats">—</p>
                 <small>Total seats booked</small>
               </div>
             </article>
@@ -94,8 +94,8 @@
           <div class="col-md-4">
             <article class="card stat-card h-100">
               <div class="card-body">
-                <div class="stat-top"><span>Total Revenue</span><span class="stat-icon">â‚¹</span></div>
-                <p class="stat-value" id="stat-revenue">â€”</p>
+                <div class="stat-top"><span>Total Revenue</span><span class="stat-icon">₹</span></div>
+                <p class="stat-value" id="stat-revenue">—</p>
                 <small>Revenue from all bookings</small>
               </div>
             </article>
@@ -110,7 +110,7 @@
                 <h2>Recent Bookings</h2>
                 <p id="table-caption">All bookings</p>
               </div>
-              <button class="btn btn-outline-primary btn-sm" type="button" data-go="all-bookings">View All â†’</button>
+              <button class="btn btn-outline-primary btn-sm" type="button" data-go="all-bookings">View All →</button>
             </div>
             <div class="table-responsive">
               <table class="table table-hover align-middle mb-0">
@@ -122,7 +122,7 @@
                   </tr>
                 </thead>
                 <tbody id="bookings-body">
-                  <tr><td colspan="8" class="text-center py-4 text-secondary">Loading bookingsâ€¦</td></tr>
+                  <tr><td colspan="8" class="text-center py-4 text-secondary">Loading bookings…</td></tr>
                 </tbody>
               </table>
             </div>
@@ -141,7 +141,7 @@
         <div class="card content-card form-card">
           <div class="card-body">
             <h3>Booking Information</h3>
-            <p class="text-secondary small mb-4">The server calculates the total at â‚¹150 per seat. Booking ID and total are not sent.</p>
+            <p class="text-secondary small mb-4">The server calculates the total at ₹150 per seat. Booking ID and total are not sent.</p>
             <form id="book-form" novalidate>
               <div class="row g-4">
                 <div class="col-md-6">
@@ -172,8 +172,8 @@
                 <div class="col-md-6">
                   <div class="estimate-panel">
                     <span>ESTIMATED TOTAL</span>
-                    <strong id="book-estimate">â€”</strong>
-                    <small>â‚¹150 per seat Â· Server-calculated final amount</small>
+                    <strong id="book-estimate">—</strong>
+                    <small>₹150 per seat · Server-calculated final amount</small>
                   </div>
                 </div>
               </div>
@@ -214,7 +214,7 @@
                   </tr>
                 </thead>
                 <tbody id="all-bookings-body">
-                  <tr><td colspan="8" class="text-center py-4 text-secondary">Loading bookingsâ€¦</td></tr>
+                  <tr><td colspan="8" class="text-center py-4 text-secondary">Loading bookings…</td></tr>
                 </tbody>
               </table>
             </div>
@@ -234,14 +234,14 @@
           <div class="col-lg-4">
             <div class="card report-card h-100">
               <div class="card-body">
-                <span class="report-icon">â–¦</span>
+                <span class="report-icon">•</span>
                 <h3>By Show Date</h3>
                 <p>Find bookings scheduled for a specific date.</p>
                 <form id="report-date-form" novalidate>
                   <label class="form-label" for="report-date">Select show date</label>
                   <input class="form-control mb-2" id="report-date" name="showDate" type="date">
                   <div class="invalid-feedback d-block" data-report-error></div>
-                  <button class="btn btn-outline-primary w-100 mt-2" type="submit">Search by Date â†’</button>
+                  <button class="btn btn-outline-primary w-100 mt-2" type="submit">Search by Date →</button>
                 </form>
               </div>
             </div>
@@ -249,14 +249,14 @@
           <div class="col-lg-4">
             <div class="card report-card h-100">
               <div class="card-body">
-                <span class="report-icon">â–£</span>
+                <span class="report-icon">•</span>
                 <h3>By Movie</h3>
                 <p>View all reservations for a movie.</p>
                 <form id="report-movie-form" novalidate>
                   <label class="form-label" for="report-movie">Movie name</label>
                   <input class="form-control mb-2" id="report-movie" name="movieName" type="text" maxlength="100" placeholder="Enter movie name" autocomplete="off">
                   <div class="invalid-feedback d-block" data-report-error></div>
-                  <button class="btn btn-outline-primary w-100 mt-2" type="submit">Search by Movie â†’</button>
+                  <button class="btn btn-outline-primary w-100 mt-2" type="submit">Search by Movie →</button>
                 </form>
               </div>
             </div>
@@ -264,14 +264,14 @@
           <div class="col-lg-4">
             <div class="card report-card h-100">
               <div class="card-body">
-                <span class="report-icon">â™™</span>
+                <span class="report-icon">•</span>
                 <h3>By Customer</h3>
                 <p>Find reservations made by a customer.</p>
                 <form id="report-customer-form" novalidate>
                   <label class="form-label" for="report-customer">Customer name</label>
                   <input class="form-control mb-2" id="report-customer" name="customerName" type="text" maxlength="100" placeholder="Enter customer name" autocomplete="name">
                   <div class="invalid-feedback d-block" data-report-error></div>
-                  <button class="btn btn-outline-primary w-100 mt-2" type="submit">Search by Customer â†’</button>
+                  <button class="btn btn-outline-primary w-100 mt-2" type="submit">Search by Customer →</button>
                 </form>
               </div>
             </div>
@@ -316,7 +316,7 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <p id="edit-loading" class="mb-0 text-secondary">Loading bookingâ€¦</p>
+          <p id="edit-loading" class="mb-0 text-secondary">Loading booking…</p>
           <form id="edit-form" hidden novalidate>
             <div class="row g-3">
               <div class="col-md-6">
