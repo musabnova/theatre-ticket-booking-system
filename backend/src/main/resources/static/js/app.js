@@ -1,4 +1,3 @@
-
 "use strict";
 
 const API_BASE = "/api/v1/theatre-bookings";
@@ -44,6 +43,15 @@ editForm.addEventListener("submit", onUpdate);
 
 bookForm.elements.seatsBooked.addEventListener("input", () => {
   updateEstimate(bookForm);
+});
+
+[bookForm, editForm].forEach((form) => {
+  const customerInput = form?.elements?.customerName;
+  if (!customerInput) return;
+
+  customerInput.addEventListener("input", () => {
+    validateCustomerNameField(form, customerInput.value);
+  });
 });
 
 [bookingsBody, allBookingsBody, reportBookingsBody].forEach((body) => {
@@ -430,7 +438,7 @@ function openCancel(id, trigger) {
   state.cancelId = id;
 
   document.getElementById("cancel-message").textContent =
-    `Cancel booking #${booking.bookingId} for ${booking.customerName} (${booking.movieName})?`;
+    `Delete booking #${booking.bookingId} for ${booking.customerName} (${booking.movieName})?`;
 
   cancelModal.show();
   document.getElementById("cancel-modal")._trigger = trigger;
@@ -443,7 +451,7 @@ async function confirmCancel() {
 
   if (id == null || button.disabled) return;
 
-  setButtonBusy(button, true, "Cancelling...");
+  setButtonBusy(button, true, "Deleting...");
 
   try {
     await api(`/${encodeURIComponent(id)}`, {
@@ -453,7 +461,7 @@ async function confirmCancel() {
     state.cancelId = null;
     cancelModal.hide();
 
-    showAlert("success", `Booking #${id} cancelled successfully.`);
+    showAlert("success", `Booking #${id} deleted successfully.`);
 
     await reloadAfterChange();
   } catch (error) {
@@ -777,7 +785,7 @@ function bookingRow(booking) {
 
   actions.append(
     actionButton(
-      "Cancel",
+      "Delete",
       "cancel",
       booking.bookingId,
       "btn-outline-danger"
@@ -813,6 +821,44 @@ function addCell(row, value) {
 // FORM VALIDATION
 // ======================================================
 
+function getCustomerNameError(rawValue) {
+  const customerName = String(rawValue ?? "").trim();
+
+  if (!customerName) {
+    return "Customer name is required.";
+  }
+
+  if (/^\d+(\.\d+)?$/.test(customerName) || /\d/.test(customerName)) {
+    return "Customer name cannot be a number or contain digits.";
+  }
+
+  if (customerName.length > 100) {
+    return "Customer name must be at most 100 characters.";
+  }
+
+  return "";
+}
+
+function validateCustomerNameField(form, rawValue) {
+  const input = form?.elements?.customerName;
+  if (!input) return;
+
+  const feedback = form.querySelector('[data-error-for="customerName"]');
+  const message = getCustomerNameError(rawValue);
+
+  if (message) {
+    input.classList.add("is-invalid");
+    if (feedback) {
+      feedback.textContent = message;
+    }
+  } else {
+    input.classList.remove("is-invalid");
+    if (feedback) {
+      feedback.textContent = "";
+    }
+  }
+}
+
 function validateForm(form) {
   const errors = {};
 
@@ -822,11 +868,9 @@ function validateForm(form) {
   const showTime = form.elements.showTime.value.trim().slice(0, 5);
   const seatsText = form.elements.seatsBooked.value.trim();
 
-  if (!customerName) {
-    errors.customerName = "Customer name is required.";
-  } else if (customerName.length > 100) {
-    errors.customerName =
-      "Customer name must be at most 100 characters.";
+  const customerNameError = getCustomerNameError(customerName);
+  if (customerNameError) {
+    errors.customerName = customerNameError;
   }
 
   if (!movieName) {
