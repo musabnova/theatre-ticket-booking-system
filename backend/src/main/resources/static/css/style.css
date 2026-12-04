@@ -541,52 +541,71 @@ input {
   vertical-align: middle;
 }
 
-.table thead th {
-  background: #EFEAFF;
-  color: #4C3A85;
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
+/* Table container: no inner scroll box */
+.table-wrap {
+  overflow-x: auto;          /* only scrolls sideways on small screens */
+  max-height: none;          /* remove the fixed height + vertical scrollbar */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: #374151;
+}
+
+/* Header */
+th {
+  background: #F9FAFB;       /* neutral, not lavender */
+  color: #6B7280;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  white-space: nowrap;
-  font-weight: 800;
-  border-bottom: 1.5px solid #D8CEF2;
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid #E5E7EB;
+  position: sticky; top: 0;  /* header stays visible when scrolling */
 }
 
-.table tbody tr:nth-child(even) {
-  background-color: #FAF8FF;
+/* Rows */
+td {
+  padding: 14px 16px;        /* was ~22px, this fits more rows */
+  border-top: 1px solid #F0F1F4;
+  vertical-align: middle;
 }
+tbody tr:hover { background: #F9FAFB; }
 
-.table tbody td {
-  white-space: nowrap;
+/* Column styling */
+td:nth-child(1) { color: #9CA3AF; }                 /* ID: muted, not purple */
+td:nth-child(2) { color: #111827; font-weight: 500; } /* Customer */
+td:nth-child(6), td:nth-child(7),
+th:nth-child(6), th:nth-child(7) {
+  text-align: right;                                /* Seats, Total */
+  font-variant-numeric: tabular-nums;
 }
+td:nth-child(7) { color: #111827; }
 
-.table tbody td:nth-child(1) {
-  font-weight: 700;
-  color: #5B3FD0;
-  width: 64px;
+/* Action buttons: same size, one accent, one danger */
+.btn-edit, .btn-cancel {
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
 }
+.btn-edit   { border: 1px solid #C7D2FE; color: #4F46E5; font-weight: 500; }
+.btn-edit:hover   { background: #EEF2FF; }
+.btn-cancel { border: 1px solid #FECACA; color: #DC2626; }
+.btn-cancel:hover { background: #FEF2F2; }
 
-.table tbody td:nth-child(2) {
-  font-weight: 650;
-  color: #1B152E;
+/* If you must keep a scroll area, make the scrollbar quiet */
+.table-wrap {
+  scrollbar-width: thin;
+  scrollbar-color: #D1D5DB transparent;
 }
-
-.table tbody td:nth-child(3) {
-  font-weight: 600;
-  color: #2E2647;
-}
-
-.table .btn {
-  font-size: 11px;
-}
-
-.table-responsive {
-  border-radius: 7px;
-}
-
-[data-report-error]:empty {
-  display: none !important;
-}
+.table-wrap::-webkit-scrollbar { width: 8px; height: 8px; }
+.table-wrap::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 4px; }
 
 #alert-area {
   position: relative;
