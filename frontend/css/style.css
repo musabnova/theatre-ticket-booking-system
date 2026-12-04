@@ -526,35 +526,58 @@ input {
 
 .table {
   --bs-table-bg: transparent;
-  --bs-table-color: var(--text);
-  --bs-table-hover-bg: var(--surface-alt);
-  --bs-table-hover-color: var(--text);
+  --bs-table-color: #1E1833;
+  --bs-table-hover-bg: #ECE5FF;
+  --bs-table-hover-color: #161126;
   margin: 0;
-  font-size: 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
 }
 
 .table > :not(caption) > * > * {
-  padding: 14px 11px;
-  border-bottom-color: var(--border);
+  padding: 13px 14px;
+  border-bottom-color: #E2DAF6;
+  vertical-align: middle;
 }
 
 .table thead th {
-  background: var(--surface-alt);
-  color: var(--text-muted);
-  font-size: 9px;
-  letter-spacing: 1px;
+  background: #EFEAFF;
+  color: #4C3A85;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
   font-weight: 800;
-  border-bottom-color: var(--border);
+  border-bottom: 1.5px solid #D8CEF2;
+}
+
+.table tbody tr:nth-child(even) {
+  background-color: #FAF8FF;
 }
 
 .table tbody td {
   white-space: nowrap;
 }
 
+.table tbody td:nth-child(1) {
+  font-weight: 700;
+  color: #5B3FD0;
+  width: 64px;
+}
+
+.table tbody td:nth-child(2) {
+  font-weight: 650;
+  color: #1B152E;
+}
+
+.table tbody td:nth-child(3) {
+  font-weight: 600;
+  color: #2E2647;
+}
+
 .table .btn {
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .table-responsive {
