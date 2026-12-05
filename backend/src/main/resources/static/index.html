@@ -1,133 +1,233 @@
-
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CineDesk | Theatre Management</title>
+  <title>Theatre Admin | Cinema Management Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="app-shell">
+  <div class="app-shell" id="app-shell">
+    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
 
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <a class="brand d-flex align-items-center gap-3" href="#" data-section="dashboard">
-        <span class="brand-mark">C</span>
-        <span>
-          <strong>CineDesk</strong>
-          <small>THEATRE MANAGEMENT</small>
-        </span>
-      </a>
+    <!-- Collapsible Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="#" data-section="dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <i class="bi bi-film"></i>
+          </span>
+          <span class="brand-text">
+            <strong>Theatre Admin</strong>
+            <small>CINEMA MANAGEMENT</small>
+          </span>
+        </a>
+        <button class="sidebar-collapse-btn d-none d-lg-inline-flex" type="button" id="sidebar-toggle-btn"
+                aria-label="Toggle sidebar" aria-expanded="true" title="Collapse or expand sidebar">
+          <i class="bi bi-layout-sidebar-inset"></i>
+        </button>
+      </div>
 
-      <div class="sidebar-label">WORKSPACE</div>
+      <div class="sidebar-label">MENU</div>
       <nav class="sidebar-nav" aria-label="Main navigation">
-        <button class="nav-item active" type="button" data-section="dashboard">
-          <span>▦</span> Dashboard
+        <button class="nav-item active" type="button" data-section="dashboard" aria-current="page" title="Dashboard">
+          <i class="bi bi-grid-1x2-fill" aria-hidden="true"></i>
+          <span class="nav-label">Dashboard</span>
         </button>
-        <button class="nav-item" type="button" data-section="new-booking">
-          <span>＋</span> New Booking
+        <button class="nav-item" type="button" data-section="new-booking" title="New Booking">
+          <i class="bi bi-plus-square-fill" aria-hidden="true"></i>
+          <span class="nav-label">New Booking</span>
         </button>
-        <button class="nav-item" type="button" data-section="all-bookings">
-          <span>▤</span> All Bookings
+        <button class="nav-item" type="button" data-section="all-bookings" title="All Bookings">
+          <i class="bi bi-ticket-perforated-fill" aria-hidden="true"></i>
+          <span class="nav-label">All Bookings</span>
         </button>
-        <button class="nav-item" type="button" data-section="reports">
-          <span>▥</span> Reports
+        <button class="nav-item" type="button" data-section="reports" title="Reports">
+          <i class="bi bi-bar-chart-line-fill" aria-hidden="true"></i>
+          <span class="nav-label">Reports</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
-        <div class="sidebar-footer-mark">C</div>
-        <div>
-          <strong>Admin Panel</strong>
-          <small>Management Console</small>
+        <div class="sidebar-status-card">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div class="sidebar-footer-text">
+            <strong>Box Office Live</strong>
+            <small>80-Seat Auditorium</small>
+          </div>
         </div>
       </div>
     </aside>
 
-    <!-- Main application -->
-    <main class="main-content">
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
       <header class="topbar">
-        <div>
-          <div class="topbar-eyebrow">CINEDESK / MANAGEMENT</div>
-          <h1 id="page-title">Dashboard</h1>
+        <div class="topbar-left">
+          <button class="btn btn-icon d-lg-none" type="button" id="mobile-menu-btn"
+                  aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">
+            <i class="bi bi-list"></i>
+          </button>
+          <div>
+            <div class="topbar-welcome">Welcome back · <span id="current-date">—</span></div>
+            <h1 id="page-title">Dashboard</h1>
+          </div>
         </div>
         <div class="topbar-right">
-          <span class="system-status"><span></span> System Online</span>
-          <button class="btn btn-outline-light btn-sm" type="button" id="refresh-btn">↻ Refresh</button>
+          <button class="btn btn-soft btn-sm" type="button" id="refresh-btn">
+            <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+            <span data-label>Refresh</span>
+          </button>
+          <button class="btn btn-primary btn-sm" type="button" data-go="new-booking">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i>
+            <span>New Booking</span>
+          </button>
         </div>
       </header>
 
-      <div id="alert-area"></div>
+      <div id="alert-area" aria-live="polite"></div>
 
       <!-- Dashboard -->
       <section class="app-section active" id="section-dashboard">
-        <div class="welcome-panel">
-          <div>
-            <span class="section-kicker">OVERVIEW</span>
-            <h2>Your theatre, at a glance.</h2>
-            <p>Monitor bookings, seats and revenue from one place.</p>
-          </div>
-          <button class="btn btn-primary" type="button" data-go="new-booking">＋ Create Booking</button>
-        </div>
-
+        <!-- Statistics Cards -->
         <div class="row g-3 stats-grid" aria-label="Booking summary">
           <div class="col-md-4">
             <article class="card stat-card h-100">
               <div class="card-body">
-                <div class="stat-top"><span>Total Bookings</span><span class="stat-icon">▤</span></div>
+                <div class="stat-top">
+                  <span>Total Bookings</span>
+                  <span class="stat-icon" aria-hidden="true"><i class="bi bi-ticket-detailed-fill"></i></span>
+                </div>
                 <p class="stat-value" id="stat-bookings">—</p>
-                <small>All recorded bookings</small>
+                <small>All confirmed reservations</small>
               </div>
             </article>
           </div>
           <div class="col-md-4">
             <article class="card stat-card h-100">
               <div class="card-body">
-                <div class="stat-top"><span>Seats Reserved</span><span class="stat-icon">▦</span></div>
+                <div class="stat-top">
+                  <span>Total Seats Booked</span>
+                  <span class="stat-icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                </div>
                 <p class="stat-value" id="stat-seats">—</p>
-                <small>Total seats booked</small>
+                <small>Across all showtimes</small>
               </div>
             </article>
           </div>
           <div class="col-md-4">
             <article class="card stat-card h-100">
               <div class="card-body">
-                <div class="stat-top"><span>Total Revenue</span><span class="stat-icon">₹</span></div>
+                <div class="stat-top">
+                  <span>Total Revenue</span>
+                  <span class="stat-icon" aria-hidden="true"><i class="bi bi-currency-rupee"></i></span>
+                </div>
                 <p class="stat-value" id="stat-revenue">—</p>
-                <small>Revenue from all bookings</small>
+                <small>Server-verified ticket sales</small>
               </div>
             </article>
           </div>
         </div>
 
-        <section class="card content-card mt-4">
-          <div class="card-body">
-            <div class="content-heading">
-              <div>
-                <span class="section-kicker">LATEST ACTIVITY</span>
-                <h2>Recent Bookings</h2>
-                <p id="table-caption">All bookings</p>
+        <!-- Analytics + Highlight Side Card -->
+        <div class="row g-3 mt-1">
+          <div class="col-xl-8">
+            <section class="card content-card h-100" aria-label="Booking and revenue analytics">
+              <div class="card-body">
+                <div class="content-heading">
+                  <div>
+                    <span class="section-kicker">REVENUE &amp; BOOKING OVERVIEW</span>
+                    <h2>Date-Based Performance</h2>
+                    <p id="analytics-caption">Bookings and revenue grouped by show date</p>
+                  </div>
+                  <div class="chart-legend" aria-label="Chart legend">
+                    <span><i class="legend-dot dot-primary"></i> Revenue</span>
+                    <span><i class="legend-dot dot-secondary"></i> Seats</span>
+                  </div>
+                </div>
+                <div id="analytics-chart" class="analytics-chart"></div>
               </div>
-              <button class="btn btn-outline-primary btn-sm" type="button" data-go="all-bookings">View All →</button>
-            </div>
-            <div class="table-responsive">
-              <table class="table table-hover align-middle mb-0">
-                <caption class="visually-hidden">Recent theatre bookings</caption>
-                <thead>
-                  <tr>
-                    <th>ID</th><th>Customer</th><th>Movie</th><th>Show Date</th>
-                    <th>Show Time</th><th>Seats</th><th>Total</th><th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="bookings-body">
-                  <tr><td colspan="8" class="text-center py-4 text-secondary">Loading bookings…</td></tr>
-                </tbody>
-              </table>
-            </div>
+            </section>
           </div>
-        </section>
+          <div class="col-xl-4">
+            <aside class="card highlight-card h-100" aria-label="Box office highlight">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <span class="section-kicker">BOX OFFICE SPOTLIGHT</span>
+                  <h2 class="mt-2 mb-2" id="highlight-movie">Loading…</h2>
+                  <p class="highlight-subtitle mb-4" id="highlight-summary">Calculating live show performance from recorded bookings.</p>
+                </div>
+                <div class="highlight-metrics" id="highlight-metrics">
+                  <div class="highlight-metric">
+                    <span>AVG SEATS / BOOKING</span>
+                    <strong id="highlight-avg-seats">—</strong>
+                  </div>
+                  <div class="highlight-metric">
+                    <span>ACTIVE MOVIES</span>
+                    <strong id="highlight-movies-count">—</strong>
+                  </div>
+                </div>
+                <button class="btn btn-dark-pill mt-4 w-100" type="button" data-go="new-booking">
+                  <i class="bi bi-plus-circle me-1" aria-hidden="true"></i> Reserve Seats Now
+                </button>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Two-Column Lower Section: Recent Bookings + Top Movies -->
+        <div class="row g-3 mt-1">
+          <div class="col-xl-8">
+            <section class="card content-card h-100">
+              <div class="card-body">
+                <div class="content-heading">
+                  <div>
+                    <span class="section-kicker">LATEST ACTIVITY</span>
+                    <h2>Recent Bookings</h2>
+                    <p id="table-caption">Latest bookings first</p>
+                  </div>
+                  <button class="btn btn-soft btn-sm" type="button" data-go="all-bookings">
+                    View All <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0">
+                    <caption class="visually-hidden">Recent theatre bookings</caption>
+                    <thead>
+                      <tr>
+                        <th>Booking ID</th><th>Customer Name</th><th>Movie Name</th><th>Show Date</th>
+                        <th>Show Time</th><th>Seats</th><th>Total Amount</th><th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="bookings-body">
+                      <tr><td colspan="8" class="text-center py-4 text-muted">Loading bookings…</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="col-xl-4">
+            <section class="card content-card h-100" aria-label="Top performing movies">
+              <div class="card-body">
+                <div class="content-heading">
+                  <div>
+                    <span class="section-kicker">POPULAR TITLES</span>
+                    <h2>Top Movies</h2>
+                    <p>Ranked by seats booked</p>
+                  </div>
+                </div>
+                <div id="top-movies-list" class="top-movies-list">
+                  <p class="text-muted small mb-0">Loading movie summary…</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
       </section>
 
       <!-- New Booking -->
@@ -135,52 +235,114 @@
         <div class="section-intro">
           <span class="section-kicker">TICKET RESERVATION</span>
           <h2>Create a New Booking</h2>
-          <p>Enter customer and show details to reserve cinema seats.</p>
+          <p>Select a movie, show date, show time, and seats from the live 80-seat auditorium layout.</p>
         </div>
 
         <div class="card content-card form-card">
           <div class="card-body">
-            <h3>Booking Information</h3>
-            <p class="text-secondary small mb-4">The server calculates the total at ₹150 per seat. Booking ID and total are not sent.</p>
+            <h3>Booking Details</h3>
+            <p class="text-muted small mb-4">Seat categories and total amounts are verified and calculated on the server.</p>
             <form id="book-form" novalidate>
-              <div class="row g-4">
+              <div class="row g-3">
                 <div class="col-md-6">
-                  <label class="form-label" for="book-customer">Customer name</label>
-                  <input class="form-control" id="book-customer" name="customerName" type="text" maxlength="100" autocomplete="name" placeholder="Enter customer name" required>
+                  <label class="form-label" for="book-customer">Customer Name</label>
+                  <input class="form-control" id="book-customer" name="customerName" type="text" maxlength="100" autocomplete="name" placeholder="e.g. Musab Ahmad, Elena Vasquez" required>
+                  <div class="form-text">English letters A–Z or a–z and single spaces between words only.</div>
                   <div class="invalid-feedback" data-error-for="customerName"></div>
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label" for="book-movie">Movie name</label>
-                  <input class="form-control" id="book-movie" name="movieName" type="text" maxlength="100" autocomplete="off" placeholder="Enter movie name" required>
+                  <label class="form-label" for="book-movie">Movie Selection</label>
+                  <select class="form-select" id="book-movie" name="movieName" required>
+                    <option value="">Loading movies…</option>
+                  </select>
                   <div class="invalid-feedback" data-error-for="movieName"></div>
                 </div>
-                <div class="col-md-6">
-                  <label class="form-label" for="book-date">Show date</label>
+                <div class="col-md-4">
+                  <label class="form-label" for="book-date">Show Date</label>
                   <input class="form-control" id="book-date" name="showDate" type="date" required>
                   <div class="invalid-feedback" data-error-for="showDate"></div>
                 </div>
-                <div class="col-md-6">
-                  <label class="form-label" for="book-time">Show time</label>
+                <div class="col-md-4">
+                  <label class="form-label" for="book-time">Show Time</label>
                   <input class="form-control" id="book-time" name="showTime" type="time" step="60" required>
+                  <div class="showtime-presets mt-2" aria-label="Quick showtime presets">
+                    <button type="button" class="btn btn-preset" data-time-target="book-time" data-time="11:00">11:00</button>
+                    <button type="button" class="btn btn-preset" data-time-target="book-time" data-time="14:30">14:30</button>
+                    <button type="button" class="btn btn-preset" data-time-target="book-time" data-time="18:30">18:30</button>
+                    <button type="button" class="btn btn-preset" data-time-target="book-time" data-time="21:30">21:30</button>
+                  </div>
                   <div class="invalid-feedback" data-error-for="showTime"></div>
                 </div>
-                <div class="col-md-6">
-                  <label class="form-label" for="book-seats">Seats booked</label>
-                  <input class="form-control" id="book-seats" name="seatsBooked" type="number" min="1" step="1" inputmode="numeric" placeholder="Number of seats" required>
-                  <div class="invalid-feedback" data-error-for="seatsBooked"></div>
+                <div class="col-md-4">
+                  <label class="form-label" for="book-category-focus">Highlight Category</label>
+                  <select class="form-select" id="book-category-focus" data-category-filter>
+                    <option value="">All Categories (A–H)</option>
+                  </select>
+                  <div class="form-text">Filter view or combine seats across tiers.</div>
                 </div>
-                <div class="col-md-6">
-                  <div class="estimate-panel">
-                    <span>ESTIMATED TOTAL</span>
-                    <strong id="book-estimate">—</strong>
-                    <small>₹150 per seat · Server-calculated final amount</small>
+              </div>
+
+              <!-- Interactive Seat Selection -->
+              <div class="seat-section mt-4" id="book-seat-container">
+                <div class="seat-section-header">
+                  <div>
+                    <span class="section-kicker">INTERACTIVE AUDITORIUM (80 SEATS)</span>
+                    <h4 class="mb-0 mt-1">Select Your Seats</h4>
+                  </div>
+                  <div class="seat-legend" aria-label="Seat status legend">
+                    <span class="legend-item"><span class="legend-swatch swatch-available"></span> Available</span>
+                    <span class="legend-item"><span class="legend-swatch swatch-selected"></span> Selected</span>
+                    <span class="legend-item"><span class="legend-swatch swatch-booked"></span> Booked</span>
+                  </div>
+                </div>
+
+                <div class="category-pills" data-category-pills aria-label="Seat categories"></div>
+
+                <div class="cinema-stage">
+                  <div class="cinema-screen" aria-hidden="true">
+                    <div class="screen-arc"></div>
+                    <span>SCREEN THIS WAY</span>
+                  </div>
+
+                  <div class="seat-status-banner" data-seat-prompt>
+                    Select a movie, show date, and show time above to load live seat availability.
+                  </div>
+
+                  <div class="seat-loading-overlay d-none" data-seat-loading role="status" aria-live="polite">
+                    <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                    <span>Checking live seat availability…</span>
+                  </div>
+
+                  <div class="seat-error-banner d-none" data-seat-error role="alert">
+                    <span data-seat-error-text>Could not load seat availability.</span>
+                    <button type="button" class="btn btn-sm btn-soft" data-seat-retry>Retry</button>
+                  </div>
+
+                  <div class="seat-grid" data-seat-grid role="group" aria-label="Theatre seat layout"></div>
+                </div>
+
+                <div class="invalid-feedback d-block mt-2" data-error-for="seatCodes"></div>
+
+                <div class="booking-summary-bar mt-3">
+                  <div class="summary-block">
+                    <span class="summary-label">SELECTED SEATS (<strong data-selected-count>0</strong>)</span>
+                    <div class="summary-seats" data-selected-seats>
+                      <span class="text-muted">No seats selected yet</span>
+                    </div>
+                  </div>
+                  <div class="summary-total-box">
+                    <span>TOTAL AMOUNT</span>
+                    <strong data-estimated-total>₹0.00</strong>
+                    <small>Calculated on server when confirmed</small>
                   </div>
                 </div>
               </div>
-              <div class="form-actions">
+
+              <div class="form-actions d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <button type="button" class="btn btn-soft" id="book-clear-seats">Clear Selected Seats</button>
                 <button class="btn btn-primary px-4" type="submit" id="book-submit">
                   <span class="spinner-border spinner-border-sm me-1 d-none" data-spinner aria-hidden="true"></span>
-                  <span data-label>Create Booking</span>
+                  <span data-label>Confirm Booking</span>
                 </button>
               </div>
             </form>
@@ -193,30 +355,51 @@
         <div class="section-intro">
           <span class="section-kicker">RESERVATION MANAGEMENT</span>
           <h2>All Bookings</h2>
-          <p>View, update and cancel customer reservations.</p>
+          <p>Search, view digital tickets, update seats, and cancel reservations.</p>
         </div>
+
         <section class="card content-card">
           <div class="card-body">
-            <div class="content-heading">
+            <div class="content-heading flex-wrap">
               <div>
                 <h2>Booking Records</h2>
                 <p id="all-table-caption">All bookings</p>
               </div>
-              <button class="btn btn-outline-light btn-sm" type="button" id="show-all-btn" hidden>Show All</button>
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <div class="search-input-wrap">
+                  <i class="bi bi-search" aria-hidden="true"></i>
+                  <input class="form-control form-control-sm" type="search" id="all-search-input"
+                         placeholder="Filter by ID, customer or movie…" aria-label="Filter bookings">
+                </div>
+                <button class="btn btn-soft btn-sm" type="button" id="show-all-btn" hidden>Show All</button>
+              </div>
             </div>
+
             <div class="table-responsive">
-              <table class="table table-hover align-middle mb-0">
+              <table class="table table-hover align-middle mb-0 table-compact">
                 <caption class="visually-hidden">All theatre bookings</caption>
                 <thead>
                   <tr>
-                    <th>ID</th><th>Customer</th><th>Movie</th><th>Show Date</th>
-                    <th>Show Time</th><th>Seats</th><th>Total</th><th>Actions</th>
+                    <th>Booking ID</th><th>Customer Name</th><th>Movie Name</th><th>Show Date</th>
+                    <th>Show Time</th><th>Seats</th><th>Total Amount</th><th>Actions</th>
                   </tr>
                 </thead>
                 <tbody id="all-bookings-body">
-                  <tr><td colspan="8" class="text-center py-4 text-secondary">Loading bookings…</td></tr>
+                  <tr><td colspan="8" class="text-center py-4 text-muted">Loading bookings…</td></tr>
                 </tbody>
               </table>
+            </div>
+
+            <div class="table-pagination mt-3" id="all-pagination" hidden>
+              <span class="small text-muted" id="all-page-info">Showing 0–0 of 0</span>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-soft btn-sm" id="all-prev-btn">
+                  <i class="bi bi-chevron-left" aria-hidden="true"></i> Previous
+                </button>
+                <button type="button" class="btn btn-soft btn-sm" id="all-next-btn">
+                  Next <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -225,23 +408,25 @@
       <!-- Reports -->
       <section class="app-section" id="section-reports">
         <div class="section-intro">
-          <span class="section-kicker">ANALYTICS & INSIGHTS</span>
+          <span class="section-kicker">ANALYTICS &amp; INSIGHTS</span>
           <h2>Booking Reports</h2>
-          <p>Find reservations by date, movie or customer.</p>
+          <p>Filter reservations by show date, movie title, or customer name.</p>
         </div>
 
         <div class="row g-3">
           <div class="col-lg-4">
             <div class="card report-card h-100">
               <div class="card-body">
-                <span class="report-icon">▦</span>
-                <h3>By Show Date</h3>
-                <p>Find bookings scheduled for a specific date.</p>
+                <span class="report-icon" aria-hidden="true"><i class="bi bi-calendar-event-fill"></i></span>
+                <h3>By Date</h3>
+                <p>Find bookings scheduled for a specific show date.</p>
                 <form id="report-date-form" novalidate>
-                  <label class="form-label" for="report-date">Select show date</label>
+                  <label class="form-label" for="report-date">Show Date</label>
                   <input class="form-control mb-2" id="report-date" name="showDate" type="date">
                   <div class="invalid-feedback d-block" data-report-error></div>
-                  <button class="btn btn-outline-primary w-100 mt-2" type="submit">Search by Date →</button>
+                  <button class="btn btn-primary w-100 mt-2" type="submit">
+                    Search by Date <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                  </button>
                 </form>
               </div>
             </div>
@@ -249,14 +434,18 @@
           <div class="col-lg-4">
             <div class="card report-card h-100">
               <div class="card-body">
-                <span class="report-icon">▣</span>
+                <span class="report-icon" aria-hidden="true"><i class="bi bi-film"></i></span>
                 <h3>By Movie</h3>
-                <p>View all reservations for a movie.</p>
+                <p>View all reservations for a selected movie.</p>
                 <form id="report-movie-form" novalidate>
-                  <label class="form-label" for="report-movie">Movie name</label>
-                  <input class="form-control mb-2" id="report-movie" name="movieName" type="text" maxlength="100" placeholder="Enter movie name" autocomplete="off">
+                  <label class="form-label" for="report-movie">Movie Name</label>
+                  <select class="form-select mb-2" id="report-movie" name="movieName" required>
+                    <option value="">Loading movies…</option>
+                  </select>
                   <div class="invalid-feedback d-block" data-report-error></div>
-                  <button class="btn btn-outline-primary w-100 mt-2" type="submit">Search by Movie →</button>
+                  <button class="btn btn-primary w-100 mt-2" type="submit">
+                    Search by Movie <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                  </button>
                 </form>
               </div>
             </div>
@@ -264,14 +453,16 @@
           <div class="col-lg-4">
             <div class="card report-card h-100">
               <div class="card-body">
-                <span class="report-icon">♙</span>
+                <span class="report-icon" aria-hidden="true"><i class="bi bi-person-fill"></i></span>
                 <h3>By Customer</h3>
-                <p>Find reservations made by a customer.</p>
+                <p>Find reservations made by a customer name.</p>
                 <form id="report-customer-form" novalidate>
-                  <label class="form-label" for="report-customer">Customer name</label>
+                  <label class="form-label" for="report-customer">Customer Name</label>
                   <input class="form-control mb-2" id="report-customer" name="customerName" type="text" maxlength="100" placeholder="Enter customer name" autocomplete="name">
                   <div class="invalid-feedback d-block" data-report-error></div>
-                  <button class="btn btn-outline-primary w-100 mt-2" type="submit">Search by Customer →</button>
+                  <button class="btn btn-primary w-100 mt-2" type="submit">
+                    Search by Customer <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                  </button>
                 </form>
               </div>
             </div>
@@ -285,19 +476,19 @@
                 <h2>Report Results</h2>
                 <p id="report-table-caption">Search results will appear here.</p>
               </div>
-              <button class="btn btn-outline-light btn-sm" type="button" id="report-show-all" hidden>Show All</button>
+              <button class="btn btn-soft btn-sm" type="button" id="report-show-all" hidden>Show All</button>
             </div>
             <div class="table-responsive">
-              <table class="table table-hover align-middle mb-0">
+              <table class="table table-hover align-middle mb-0 table-compact">
                 <caption class="visually-hidden">Report booking results</caption>
                 <thead>
                   <tr>
-                    <th>ID</th><th>Customer</th><th>Movie</th><th>Show Date</th>
-                    <th>Show Time</th><th>Seats</th><th>Total</th><th>Actions</th>
+                    <th>Booking ID</th><th>Customer Name</th><th>Movie Name</th><th>Show Date</th>
+                    <th>Show Time</th><th>Seats</th><th>Total Amount</th><th>Actions</th>
                   </tr>
                 </thead>
                 <tbody id="report-bookings-body">
-                  <tr><td colspan="8" class="text-center py-4 text-secondary">No report searched yet.</td></tr>
+                  <tr><td colspan="8" class="text-center py-4 text-muted">No report searched yet.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -309,47 +500,104 @@
 
   <!-- Edit Modal -->
   <div class="modal fade" id="edit-modal" tabindex="-1" aria-labelledby="edit-title" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 class="modal-title h5" id="edit-title">Edit booking</h2>
+          <h2 class="modal-title h5" id="edit-title">Edit Booking</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <p id="edit-loading" class="mb-0 text-secondary">Loading booking…</p>
+          <p id="edit-loading" class="mb-0 text-muted">Loading booking…</p>
           <form id="edit-form" hidden novalidate>
+            <div class="alert alert-soft-accent d-none mb-3" id="edit-legacy-note" role="status">
+              <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+              This is a legacy booking without stored seat codes. Please choose seats below to save changes.
+            </div>
             <div class="row g-3">
               <div class="col-md-6">
-                <label class="form-label" for="edit-customer">Customer name</label>
+                <label class="form-label" for="edit-customer">Customer Name</label>
                 <input class="form-control" id="edit-customer" name="customerName" type="text" maxlength="100" autocomplete="name" required>
                 <div class="invalid-feedback" data-error-for="customerName"></div>
               </div>
               <div class="col-md-6">
-                <label class="form-label" for="edit-movie">Movie name</label>
-                <input class="form-control" id="edit-movie" name="movieName" type="text" maxlength="100" autocomplete="off" required>
+                <label class="form-label" for="edit-movie">Movie Selection</label>
+                <select class="form-select" id="edit-movie" name="movieName" required>
+                  <option value="">Select a movie…</option>
+                </select>
                 <div class="invalid-feedback" data-error-for="movieName"></div>
               </div>
               <div class="col-md-4">
-                <label class="form-label" for="edit-date">Show date</label>
+                <label class="form-label" for="edit-date">Show Date</label>
                 <input class="form-control" id="edit-date" name="showDate" type="date" required>
                 <div class="invalid-feedback" data-error-for="showDate"></div>
               </div>
               <div class="col-md-4">
-                <label class="form-label" for="edit-time">Show time</label>
+                <label class="form-label" for="edit-time">Show Time</label>
                 <input class="form-control" id="edit-time" name="showTime" type="time" step="60" required>
                 <div class="invalid-feedback" data-error-for="showTime"></div>
               </div>
               <div class="col-md-4">
-                <label class="form-label" for="edit-seats">Seats booked</label>
-                <input class="form-control" id="edit-seats" name="seatsBooked" type="number" min="1" step="1" inputmode="numeric" required>
-                <div class="invalid-feedback" data-error-for="seatsBooked"></div>
+                <label class="form-label" for="edit-category-focus">Highlight Category</label>
+                <select class="form-select" id="edit-category-focus" data-category-filter>
+                  <option value="">All Categories (A–H)</option>
+                </select>
               </div>
             </div>
-            <p class="small text-secondary mt-3 mb-0">The server recalculates the total when saving.</p>
+
+            <div class="seat-section mt-3" id="edit-seat-container">
+              <div class="seat-section-header">
+                <div>
+                  <span class="section-kicker">UPDATE SEAT SELECTION</span>
+                  <h4 class="mb-0 mt-1">Change Seats</h4>
+                </div>
+                <div class="seat-legend">
+                  <span class="legend-item"><span class="legend-swatch swatch-available"></span> Available</span>
+                  <span class="legend-item"><span class="legend-swatch swatch-selected"></span> Selected</span>
+                  <span class="legend-item"><span class="legend-swatch swatch-booked"></span> Booked</span>
+                </div>
+              </div>
+
+              <div class="category-pills" data-category-pills></div>
+
+              <div class="cinema-stage cinema-stage-compact">
+                <div class="cinema-screen" aria-hidden="true">
+                  <div class="screen-arc"></div>
+                  <span>SCREEN THIS WAY</span>
+                </div>
+                <div class="seat-status-banner" data-seat-prompt>
+                  Select movie, date, and time to load live seat availability.
+                </div>
+                <div class="seat-loading-overlay d-none" data-seat-loading role="status" aria-live="polite">
+                  <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                  <span>Checking live seat availability…</span>
+                </div>
+                <div class="seat-error-banner d-none" data-seat-error role="alert">
+                  <span data-seat-error-text>Could not load seat availability.</span>
+                  <button type="button" class="btn btn-sm btn-soft" data-seat-retry>Retry</button>
+                </div>
+                <div class="seat-grid" data-seat-grid role="group" aria-label="Edit booking seat layout"></div>
+              </div>
+
+              <div class="invalid-feedback d-block mt-2" data-error-for="seatCodes"></div>
+
+              <div class="booking-summary-bar mt-3">
+                <div class="summary-block">
+                  <span class="summary-label">SELECTED SEATS (<strong data-selected-count>0</strong>)</span>
+                  <div class="summary-seats" data-selected-seats>
+                    <span class="text-muted">No seats selected</span>
+                  </div>
+                </div>
+                <div class="summary-total-box">
+                  <span>TOTAL AMOUNT</span>
+                  <strong data-estimated-total>₹0.00</strong>
+                  <small>Recalculated on server when saved</small>
+                </div>
+              </div>
+            </div>
           </form>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Close</button>
           <button type="submit" class="btn btn-primary" id="edit-submit" form="edit-form">
             <span class="spinner-border spinner-border-sm me-1 d-none" data-spinner aria-hidden="true"></span>
             <span data-label>Save Changes</span>
@@ -364,17 +612,106 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 class="modal-title h5" id="cancel-title">Cancel booking</h2>
+          <h2 class="modal-title h5" id="cancel-title">Cancel Booking</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <p class="mb-0" id="cancel-message"></p>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Keep Booking</button>
+          <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Keep Booking</button>
           <button type="button" class="btn btn-danger" id="cancel-confirm">
             <span class="spinner-border spinner-border-sm me-1 d-none" data-spinner aria-hidden="true"></span>
             <span data-label>Yes, Cancel</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Digital Ticket Modal -->
+  <div class="modal fade" id="ticket-modal" tabindex="-1" aria-labelledby="ticket-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content ticket-modal-shell">
+        <div class="modal-header no-print">
+          <h2 class="modal-title h5" id="ticket-modal-title">Digital Movie Ticket</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <article class="digital-ticket" id="printable-ticket" aria-label="Digital cinema ticket">
+            <div class="ticket-header">
+              <div>
+                <span class="ticket-brand"><i class="bi bi-film me-1" aria-hidden="true"></i> THEATRE BOOKING SYSTEM</span>
+                <h3 class="ticket-movie" id="ticket-movie">—</h3>
+              </div>
+              <span class="ticket-status-badge" id="ticket-status">CONFIRMED</span>
+            </div>
+
+            <div class="ticket-meta-strip">
+              <div>
+                <span class="ticket-kicker">TICKET ID</span>
+                <strong id="ticket-id">—</strong>
+              </div>
+              <div>
+                <span class="ticket-kicker">BOOKING ID</span>
+                <strong id="ticket-booking-id">—</strong>
+              </div>
+              <div>
+                <span class="ticket-kicker">BOOKING REF</span>
+                <strong id="ticket-ref">—</strong>
+              </div>
+            </div>
+
+            <div class="ticket-divider" aria-hidden="true">
+              <span class="notch-left"></span>
+              <span class="dashed-line"></span>
+              <span class="notch-right"></span>
+            </div>
+
+            <div class="ticket-details-grid">
+              <div>
+                <span class="ticket-kicker">CUSTOMER NAME</span>
+                <strong id="ticket-customer">—</strong>
+              </div>
+              <div>
+                <span class="ticket-kicker">SHOW DATE</span>
+                <strong id="ticket-date">—</strong>
+              </div>
+              <div>
+                <span class="ticket-kicker">SHOW TIME</span>
+                <strong id="ticket-time">—</strong>
+              </div>
+              <div>
+                <span class="ticket-kicker">TOTAL SEATS</span>
+                <strong id="ticket-seat-count">—</strong>
+              </div>
+            </div>
+
+            <div class="ticket-seats-section">
+              <span class="ticket-kicker">SEAT NUMBERS &amp; CATEGORIES</span>
+              <div class="ticket-seat-codes" id="ticket-seat-codes"></div>
+              <div class="ticket-breakdown" id="ticket-breakdown"></div>
+            </div>
+
+            <div class="ticket-footer">
+              <div>
+                <span class="ticket-kicker">TOTAL AMOUNT</span>
+                <strong class="ticket-total" id="ticket-total">—</strong>
+              </div>
+              <div class="ticket-barcode" aria-hidden="true">
+                <div class="barcode-bars" id="ticket-barcode-bars"></div>
+                <small id="ticket-barcode-label">TBS-000000</small>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="modal-footer no-print">
+          <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-soft" id="ticket-download-btn">
+            <i class="bi bi-download me-1" aria-hidden="true"></i> Download PNG
+          </button>
+          <button type="button" class="btn btn-primary" id="ticket-print-btn">
+            <i class="bi bi-printer me-1" aria-hidden="true"></i> Print Ticket
           </button>
         </div>
       </div>

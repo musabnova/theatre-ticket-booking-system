@@ -24,3 +24,22 @@ FROM (
     SELECT 'Aisha Khan', 'Whiplash', DATE('2026-12-12'), '22:15', 2, 300.00
 ) AS seed
 WHERE NOT EXISTS (SELECT 1 FROM TheatreBookings);
+
+-- Insert a category only when its code is missing, so restarts do not duplicate or overwrite prices.
+INSERT INTO SeatCategories (CategoryCode, DisplayName, Price)
+SELECT seed.CategoryCode, seed.DisplayName, seed.Price
+FROM (
+    SELECT 'SILVER' AS CategoryCode, 'Silver' AS DisplayName, 150.00 AS Price
+    UNION ALL
+    SELECT 'GOLD', 'Gold', 250.00
+    UNION ALL
+    SELECT 'PLATINUM', 'Platinum', 350.00
+    UNION ALL
+    SELECT 'PREMIUM', 'Premium', 450.00
+    UNION ALL
+    SELECT 'RECLINER', 'Recliner', 600.00
+) AS seed
+WHERE NOT EXISTS (
+    SELECT 1 FROM SeatCategories existing
+    WHERE existing.CategoryCode = seed.CategoryCode
+);

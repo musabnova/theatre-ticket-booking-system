@@ -1,8 +1,12 @@
 package com.example.theatre.controller;
 
+import com.example.theatre.dto.SeatAvailabilityDTO;
+import com.example.theatre.dto.SeatCategoryDTO;
+import com.example.theatre.dto.SeatLayoutDTO;
 import com.example.theatre.dto.TheatreBookingDTO;
 import com.example.theatre.service.TheatreService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -73,5 +77,29 @@ public class TheatreController {
     @GetMapping("/reports/customer")
     public ResponseEntity<List<TheatreBookingDTO>> getByCustomer(@RequestParam String customerName) {
         return ResponseEntity.ok(theatreService.getByCustomer(customerName));
+    }
+
+    @GetMapping("/movies")
+    public ResponseEntity<List<String>> getMovies() {
+        return ResponseEntity.ok(theatreService.getMovies());
+    }
+
+    @GetMapping("/seat-categories")
+    public ResponseEntity<List<SeatCategoryDTO>> getSeatCategories() {
+        return ResponseEntity.ok(theatreService.getSeatCategories());
+    }
+
+    @GetMapping("/seat-layout")
+    public ResponseEntity<SeatLayoutDTO> getSeatLayout() {
+        return ResponseEntity.ok(theatreService.getSeatLayout());
+    }
+
+    @GetMapping("/seats/availability")
+    public ResponseEntity<SeatAvailabilityDTO> getSeatAvailability(
+            @RequestParam @NotBlank(message = "Movie name must not be blank") String movieName,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate showDate,
+            @RequestParam @NotBlank(message = "Show time must not be blank") String showTime,
+            @RequestParam(required = false) Integer excludeBookingId) {
+        return ResponseEntity.ok(theatreService.getSeatAvailability(movieName, showDate, showTime, excludeBookingId));
     }
 }

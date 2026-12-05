@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -96,6 +97,28 @@ public class GlobalExceptionHandler {
                 .body(error(HttpStatus.NOT_FOUND, ex.getMessage(), request));
     }
 
+    @ExceptionHandler(SeatAlreadyBookedException.class)
+    public ResponseEntity<ErrorResponse> handleSeatAlreadyBooked(SeatAlreadyBookedException ex,
+                                                                 HttpServletRequest request) {
+        log.warn("Seat conflict on {}: {}", request.getRequestURI(), ex.getMessage());
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(error(HttpStatus.CONFLICT, ex.getMessage(), request));
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ErrorResponse> handleDataIntegrityViolation(DataIntegrityViolationException ex,
+                                                                      HttpServletRequest request) {
+        if (isSeatUniqueConstraintViolation(ex)) {
+            String message = "One or more selected seats are already booked for this show";
+            log.warn("Concurrent seat conflict on {}: {}", request.getRequestURI(), message);
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(error(HttpStatus.CONFLICT, message, request));
+        }
+        log.error("Database integrity error handling {} {}", request.getMethod(), request.getRequestURI(), ex);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(error(HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected error occurred", request));
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleUnexpected(Exception ex, HttpServletRequest request) {
         log.error("Unexpected error handling {} {}", request.getMethod(), request.getRequestURI(), ex);
@@ -109,5 +132,19 @@ public class GlobalExceptionHandler {
 
     private static String defaultMessage(String message) {
         return message == null ? "Invalid value" : message;
+    }
+
+    private static boolean isSeatUniqueConstraintViolation(Throwable throwable) {
+        Throwable current = throwable;
+        int depth = 0;
+        while (current != null && depth < 10) {
+            String message = current.getMessage();
+            if (message != null && message.toLowerCase().contains("uk_show_seat")) {
+                return true;
+            }
+            current = current.getCause();
+            depth++;
+        }
+        return false;
     }
 }
