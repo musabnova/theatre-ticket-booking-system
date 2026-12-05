@@ -3,7 +3,7 @@
 <p align="center">
   <strong>A Full-Stack Theatre Ticket Booking Application</strong>
   <br/>
-  Built with Java, Spring Boot, MySQL, HTML, CSS and Bootstrap
+  Built with Java, Spring Boot, MySQL, HTML, CSS, Bootstrap and JavaScript
 </p>
 
 <p align="center">
@@ -19,10 +19,10 @@
 
 ## 🌐 Live Demo
 
-**Live Application:**  
-https://theatre-ticket-booking-system-production-f505883d.up.railway.app
+**Live Application:**
+https://theatre-ticket-booking.up.railway.app/
 
-**GitHub Repository:**  
+**GitHub Repository:**
 https://github.com/musabnova/theatre-ticket-booking-system
 
 ---
@@ -33,9 +33,11 @@ The Theatre Ticket Booking System is a full-stack web application developed to m
 
 It provides an interactive dashboard where users can create, view, update, search, filter and cancel theatre bookings.
 
-The application uses a Spring Boot REST API for backend operations and MySQL for persistent data storage. The frontend communicates with the backend using JavaScript Fetch API.
+The application includes an interactive seat selection system, multiple seat categories, automatic ticket price calculation and digital ticket generation.
 
-The project is deployed on Railway, making it accessible online without requiring the developer's laptop to remain switched on.
+The backend is powered by Spring Boot REST APIs, while MySQL provides persistent data storage. The frontend communicates with the backend using JavaScript Fetch API.
+
+The project is deployed on Railway and is accessible online.
 
 ---
 
@@ -44,20 +46,44 @@ The project is deployed on Railway, making it accessible online without requirin
 ### 🎟️ Booking Management
 - Create new theatre bookings.
 - View all existing bookings.
-- Update booking information.
+- Update booking information and selected seats.
 - Cancel bookings with confirmation.
-- Automatically calculate booking amounts.
+- Automatically calculate booking amounts based on seat categories.
+- Generate digital booking tickets.
+- Print and download generated tickets.
+
+### 💺 Interactive Seat Selection
+- Interactive 8-row × 10-seat layout.
+- 80 seats available per show.
+- Select and deselect individual seats.
+- Display available, selected and booked seats.
+- Real-time seat availability.
+- Prevent duplicate seat bookings.
+- Different pricing for different seat categories.
+
+### 💰 Seat Categories & Pricing
+
+| Category | Rows | Ticket Price |
+|---|---|---:|
+| Silver | A–B | ₹150 |
+| Gold | C–D | ₹250 |
+| Platinum | E–F | ₹350 |
+| Premium | G | ₹450 |
+| Recliner | H | ₹600 |
 
 ### 🔍 Search & Filtering
 - Filter bookings by date.
 - Filter bookings by movie name.
 - Filter bookings by customer name.
+- Search and manage existing bookings.
 
 ### 📊 Dashboard & Reports
 - View total bookings.
 - View total seats booked.
 - Calculate total revenue.
+- View booking statistics.
 - Generate booking reports.
+- View recent bookings and movie information.
 
 ### ⚙️ Backend Features
 - RESTful API architecture.
@@ -65,12 +91,17 @@ The project is deployed on Railway, making it accessible online without requirin
 - MySQL database integration.
 - DTO-based data transfer.
 - Exception handling.
+- Transactional seat booking and updates.
+- Duplicate seat booking prevention.
+- Server-side ticket price calculation.
 - CORS configuration.
 
 ### 🎨 User Interface
 - Responsive Bootstrap 5 design.
-- Lavender and White color theme.
+- Modern dashboard with sidebar navigation.
 - Interactive booking forms.
+- Dynamic seat selection interface.
+- Generated ticket interface.
 - Loading and error messages.
 - Success notifications.
 - Confirmation before cancellation.
@@ -83,19 +114,19 @@ The project is deployed on Railway, making it accessible online without requirin
 
 ![Dashboard](screenshots/dashboard.png)
 
-### 2. Booking Management
+### 2. Interactive Seat Selection
 
-![Bookings](screenshots/bookings.png)
+![Seat Selection](screenshots/seat-selection.png)
 
-### 3. Create New Booking
+### 3. Generated Ticket
 
-![Create Booking](screenshots/create-booking.png)
+![Generated Ticket](screenshots/generated-ticket.png)
 
-### 4. Edit Booking
+### 4. Booking Management
 
-![Edit Booking](screenshots/edit-booking.png)
+![Booking Management](screenshots/booking-management.png)
 
-### 5. Reports
+### 5. Reports & Analytics
 
 ![Reports](screenshots/reports.png)
 
@@ -138,14 +169,14 @@ The application follows a layered architecture.
                      ▼
               SPRING BOOT API
                      |
-               Controller
+                Controller
                      |
-                 Service
+                  Service
                      |
-                Repository
+                 Repository
                      |
                      ▼
-                  MySQL
+                   MySQL
 ```
 
 ### Backend Layers
@@ -198,9 +229,9 @@ theatre-ticket-booking-system/
 │
 ├── screenshots/
 │   ├── dashboard.png
-│   ├── bookings.png
-│   ├── create-booking.png
-│   ├── edit-booking.png
+│   ├── seat-selection.png
+│   ├── generated-ticket.png
+│   ├── booking-management.png
 │   └── reports.png
 │
 ├── .gitignore
@@ -211,23 +242,24 @@ theatre-ticket-booking-system/
 
 ## 💰 Booking Calculation
 
-The system uses a fixed ticket price of **₹150 per seat**.
+The system calculates the ticket amount based on the selected seat categories.
 
 **Formula:**
 
 ```text
-Total Amount = Seats Booked × Ticket Price
+Total Amount = Sum of Prices of All Selected Seats
 ```
 
-Example:
+**Example:**
 
-| Details | Value |
-|---|---:|
-| Ticket Price | ₹150 |
-| Seats Booked | 3 |
-| Total Amount | ₹450 |
+| Seat | Category | Price |
+|---|---|---:|
+| A1 | Silver | ₹150 |
+| C1 | Gold | ₹250 |
+| H1 | Recliner | ₹600 |
+| **Total** | | **₹1,000** |
 
-The total amount is calculated by the backend to maintain consistency.
+The backend calculates the final amount using the configured seat category prices. The client cannot override the calculated booking amount.
 
 ---
 
@@ -249,6 +281,17 @@ The total amount is calculated by the backend to maintain consistency.
 | PUT | `/api/v1/theatre-bookings/{id}` | Update a booking |
 | DELETE | `/api/v1/theatre-bookings/{id}` | Cancel a booking |
 
+### Seat & Movie Endpoints
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/v1/theatre-bookings/movies` | Get available movies |
+| GET | `/api/v1/theatre-bookings/seat-categories` | Get seat categories and prices |
+| GET | `/api/v1/theatre-bookings/seat-layout` | Get theatre seat layout |
+| GET | `/api/v1/theatre-bookings/seats/availability` | Check seat availability |
+
+The seat availability endpoint accepts `movieName`, `showDate` and `showTime` query parameters. It also supports `excludeBookingId` when editing an existing booking.
+
 ### Report Endpoints
 
 | HTTP Method | Endpoint | Description |
@@ -265,11 +308,15 @@ The total amount is calculated by the backend to maintain consistency.
   "movieName": "Interstellar",
   "showDate": "2026-12-15",
   "showTime": "18:30",
-  "seatsBooked": 2
+  "seatCodes": ["A1", "C1", "H1"]
 }
 ```
 
+The backend calculates `seatsBooked` and `totalAmount` from the selected seats.
+
 ### Example Booking Response
+
+The response includes the booking information, selected seat codes and calculated amount.
 
 ```json
 {
@@ -278,21 +325,24 @@ The total amount is calculated by the backend to maintain consistency.
   "movieName": "Interstellar",
   "showDate": "2026-12-15",
   "showTime": "18:30",
-  "seatsBooked": 2,
-  "totalAmount": 300.00
+  "seatsBooked": 3,
+  "seatCodes": ["A1", "C1", "H1"],
+  "totalAmount": 1000.00
 }
 ```
+
+*The response above is a simplified illustration of the booking data.*
 
 ### Validation Rules
 
 - Customer name and movie name cannot be blank.
+- Customer name must contain valid alphabetic words separated by single spaces.
 - Show date must be today or a future date.
 - Show time must follow the 24-hour `HH:mm` format.
-- Seats booked must be at least 1.
-- Booking ID and total amount are generated or managed by the backend and are read-only in the DTO.
-- Ticket price is ₹150 per seat.
-
-*Note: The API examples illustrate the booking data structure. Verify individual routes against the current controller before using them independently.*
+- At least one valid seat code must be selected.
+- Seat codes must belong to the theatre layout.
+- Already-booked seats cannot be booked again for the same movie, date and show time.
+- Booking ID, seat count and total amount are managed by the backend.
 
 ---
 
@@ -302,22 +352,24 @@ The total amount is calculated by the backend to maintain consistency.
 
 The application uses MySQL to store theatre booking information.
 
-Main booking fields include:
+### Main Database Tables
 
-- Booking ID
-- Customer Name
-- Movie Name
-- Show Date
-- Show Time
-- Seats Booked
-- Total Amount
+| Table | Purpose |
+|---|---|
+| `TheatreBookings` | Stores customer and booking information |
+| `SeatCategories` | Stores seat category names and ticket prices |
+| `BookingSeats` | Stores individual seats associated with bookings |
 
-Database schema and initial sample data are maintained through:
+### Database Initialization
+
+Database schema and initial seat category data are maintained through:
 
 ```text
 schema.sql
 data.sql
 ```
+
+The initialization scripts create missing tables and insert missing seat category records without intentionally replacing existing category prices or deleting existing bookings.
 
 ---
 
@@ -342,7 +394,7 @@ git clone https://github.com/musabnova/theatre-ticket-booking-system.git
 ### 2. Open the Project
 
 ```bash
-cd theatre-ticket-booking-system/backend
+cd theatre-ticket-booking-system
 ```
 
 ### 3. Configure MySQL
@@ -355,18 +407,22 @@ CREATE DATABASE theatre_db;
 
 Configure the database connection using environment variables.
 
-```properties
-spring.datasource.url=${DB_URL}
-spring.datasource.username=${DB_USERNAME}
-spring.datasource.password=${DB_PASSWORD}
+**Example PowerShell configuration:**
+
+```powershell
+$env:DB_URL="jdbc:mysql://localhost:3306/theatre_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+$env:DB_USERNAME="root"
+$env:DB_PASSWORD="your_mysql_password"
 ```
 
-Set the corresponding environment variables for your local MySQL installation.
+Replace the password with your local MySQL password.
 
 ### 4. Run the Application
 
-```bash
-mvn spring-boot:run
+From the project root:
+
+```powershell
+mvn -f backend/pom.xml spring-boot:run
 ```
 
 ### 5. Open the Application
@@ -377,7 +433,7 @@ Visit:
 http://localhost:8080
 ```
 
-The frontend is served directly by the Spring Boot application.
+The frontend is served directly by the Spring Boot application from its static resources.
 
 ---
 
@@ -396,6 +452,9 @@ The application is deployed using **Railway**.
 
 Environment variables are configured in Railway rather than hardcoded in the source code.
 
+**Live Application:**
+https://theatre-ticket-booking.up.railway.app/
+
 ---
 
 ## 🔐 Security & Configuration
@@ -403,8 +462,10 @@ Environment variables are configured in Railway rather than hardcoded in the sou
 - Database credentials are managed through environment variables.
 - Sensitive configuration is not committed to GitHub.
 - `.gitignore` excludes generated build files and local environment files.
-- Backend performs booking amount calculation.
-- API requests are handled through Spring Boot controllers.
+- Booking amounts are calculated on the backend.
+- Seat availability is checked before booking.
+- Database constraints help prevent duplicate seat reservations.
+- Booking updates use transactional database operations.
 
 ---
 
@@ -412,12 +473,10 @@ Environment variables are configured in Railway rather than hardcoded in the sou
 
 - User authentication and authorization.
 - Theatre and screen management.
-- Multiple seat categories.
 - Online payment integration.
-- Interactive seat selection.
 - Email booking confirmations.
-- QR-code-based tickets.
-- Admin analytics dashboard.
+- QR-code-based ticket verification.
+- Advanced admin analytics.
 
 ---
 
